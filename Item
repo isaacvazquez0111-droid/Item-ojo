@@ -1,0 +1,22 @@
+local Players = game:GetService("Players")
+local InsertService = game:GetService("InsertService")
+
+local ASSET_ID = 11721073288
+
+Players.PlayerAdded:Connect(function(player)
+	player.CharacterAdded:Connect(function()
+		local success, model = pcall(function()
+			return InsertService:LoadAsset(ASSET_ID)
+		end)
+
+		if success and model then
+			local tool = model:FindFirstChildWhichIsA("Tool", true)
+			if tool then
+				tool.Parent = player.Backpack
+			end
+			model:Destroy()
+		else
+			warn("No se pudo cargar el asset.")
+		end
+	end)
+end)
